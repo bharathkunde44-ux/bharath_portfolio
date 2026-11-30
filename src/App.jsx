@@ -26,8 +26,8 @@ export default function App() {
     return false;
   });
 
-  // Hero particle swarm triggers immediately from time 0 so homepage is never delayed
-  const [isParticleTriggered, setIsParticleTriggered] = useState(true);
+  // Trigger particle swarm once intro reaches handover or on skip
+  const [isParticleTriggered, setIsParticleTriggered] = useState(!showIntro);
 
   const handlePortfolioReached = () => {
     setIsParticleTriggered(true);
