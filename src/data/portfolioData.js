@@ -365,34 +365,79 @@ export const EDUCATION_EXPERIENCE = {
 
 export const CAPABILITIES = [
   {
-    id: "01",
-    title: "GENERATIVE AI & LLMS",
-    description: "Building production-ready applications with Gemini, Groq, and OpenAI APIs.",
-    details: "Engineering structured prompt pipelines, JSON schema outputs, multi-provider model routing, and document retrieval-augmented generation (RAG)."
+    id: "001",
+    number: "001",
+    title: "GENERATIVE AI & LLM SYSTEMS",
+    description: "Building AI-powered applications using LLM APIs, intelligent prompting and model integrations.",
+    details: "Architecting multi-provider model routing between Google Gemini for multimodal reasoning and Groq for sub-second inference. Implementing document-grounded retrieval-augmented generation (RAG) and structured JSON schema response pipelines.",
+    tech: ["Gemini API", "Groq API", "OpenAI APIs", "Prompt Engineering", "PDF RAG", "Python"],
+    relatedProject: {
+      name: "StudyAI",
+      id: "02",
+      category: "Multi-API AI Study Platform",
+      link: "#work",
+      github: "https://github.com/bharathkunde44-ux"
+    }
   },
   {
-    id: "02",
-    title: "AUTONOMOUS AGENTS",
-    description: "Designing browser automation and intelligent self-healing workflows.",
-    details: "Implementing autonomous task loops with Playwright/Puppeteer, multi-channel notification dispatchers (WhatsApp, Telegram, Email), and human-in-the-loop approval gates."
+    id: "002",
+    number: "002",
+    title: "AUTONOMOUS AI AGENTS",
+    description: "Developing browser automation agents, task execution workflows and human-in-the-loop systems.",
+    details: "Engineering background daemon workers using Playwright and Puppeteer to authenticate and scrape dynamic single-page enterprise portals. Dispatches multi-channel alerts (WhatsApp, Email, Telegram fallback) with strict student approval gates before action.",
+    tech: ["Playwright", "Puppeteer", "Python", "Node.js", "Telegram Bot API", "WhatsApp API", "Cron Workers"],
+    relatedProject: {
+      name: "ERP Automation Agent",
+      id: "01",
+      category: "Flagship Autonomous Browser Agent",
+      link: "#work",
+      github: "https://github.com/bharathkunde44-ux"
+    }
   },
   {
-    id: "03",
-    title: "FULL-STACK DEVELOPMENT",
-    description: "Modern, responsive React web applications backed by scalable servers.",
-    details: "Crafting performant client interfaces with React 19, Vite, and Tailwind CSS, backed by resilient Node.js/Express and Python APIs."
+    id: "003",
+    number: "003",
+    title: "FULL-STACK APPLICATIONS",
+    description: "Building responsive web applications with React, JavaScript and backend integrations.",
+    details: "Crafting modern single-page applications with React 19, Vite, and Tailwind CSS. Implementing component-level state architecture, high-fidelity responsive layouts, and smooth animations.",
+    tech: ["React", "JavaScript (ES6+)", "Vite", "Tailwind CSS", "Framer Motion", "Three.js"],
+    relatedProject: {
+      name: "Vishwa Technologies / CCTV Booking",
+      id: "06",
+      category: "Commercial Client Portal & Admin",
+      link: "#work",
+      github: "https://github.com/bharathkunde44-ux"
+    }
   },
   {
-    id: "04",
-    title: "BACKEND & DATABASES",
-    description: "RESTful API services and robust database management systems.",
-    details: "Designing clean API endpoints, secure authentication, concurrency-safe transactions, and database layers across SQLite, MySQL, and MongoDB."
+    id: "004",
+    number: "004",
+    title: "BACKEND & DATABASE SYSTEMS",
+    description: "Developing REST APIs, server-side logic, authentication and database-driven applications.",
+    details: "Designing resilient RESTful API endpoints with Express and Node.js. Configuring SQLite with Write-Ahead Logging (WAL) for concurrency-safe transactions, JWT authentication, and structured database schemas.",
+    tech: ["Node.js", "Express.js", "REST APIs", "SQLite (WAL)", "MySQL", "MongoDB", "JWT Auth"],
+    relatedProject: {
+      name: "TrekGear Hub",
+      id: "08",
+      category: "High-Throughput Inventory Backend",
+      link: "#work",
+      github: "https://github.com/bharathkunde44-ux"
+    }
   },
   {
-    id: "05",
+    id: "005",
+    number: "005",
     title: "PRODUCT ENGINEERING",
-    description: "Transforming real-world friction into working, deployable digital products.",
-    details: "Translating ambiguous operational problems into technical architectures, clickable user experiences, and automated systems that run in production."
+    description: "Turning practical problems into usable digital products through development, integration and iteration.",
+    details: "Translating underserved operational challenges into deployed products—from artisan multimodal cataloging to automated college workflow tracking with real user testing.",
+    tech: ["Product Architecture", "Computer Vision", "Multilingual OCR", "FastAPI", "Full Lifecycle Deployment"],
+    relatedProject: {
+      name: "KarigarX",
+      id: "03",
+      category: "AI Market Linkage for Artisans",
+      link: "#work",
+      github: "https://github.com/bharathkunde44-ux"
+    }
   }
 ];
 
