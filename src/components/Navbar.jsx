@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, FileText } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export default function Navbar() {
@@ -16,13 +16,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Exact navigation tabs matching reference video frame 00:09
+  // Navigation tabs: HOME, ABOUT, SKILLS, PROJECTS, CONTACT
   const navLinks = [
     { label: 'HOME', href: '#home' },
     { label: 'ABOUT', href: '#intro' },
-    { label: 'SERVICES', href: '#services' },
+    { label: 'SKILLS', href: '#about' },
     { label: 'PROJECTS', href: '#work' },
-    { label: 'PLAY', href: '#play' },
     { label: 'CONTACT', href: '#contact' },
   ];
 
@@ -36,7 +35,7 @@ export default function Navbar() {
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Brand Left matching reference (frame 00:09) */}
+          {/* Brand Left */}
           <a
             href="#home"
             className="flex items-center gap-2 font-mono text-sm tracking-[0.2em] font-bold text-[#F5F5F5] hover:text-[#F04B36] transition-colors"
@@ -45,9 +44,9 @@ export default function Navbar() {
             <span>{PERSONAL_INFO.name}</span>
           </a>
 
-          {/* Desktop Nav Center/Right matching reference tabs: HOME, ABOUT, SERVICES, PROJECTS, PLAY, CONTACT */}
-          <nav className="hidden md:flex items-center gap-8">
-            <div className="flex items-center gap-7 font-mono text-xs tracking-[0.2em] text-[#858585]">
+          {/* Desktop Nav Center/Right */}
+          <nav className="hidden md:flex items-center gap-7">
+            <div className="flex items-center gap-6 font-mono text-xs tracking-[0.2em] text-[#858585]">
               {navLinks.map((link) => {
                 const isActive = activeTab === link.label;
                 return (
@@ -71,22 +70,38 @@ export default function Navbar() {
               })}
             </div>
 
+            {/* Resume Direct Link */}
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded border border-white/10 font-mono text-xs text-[#A0A0A0] hover:text-white hover:border-[#F04B36]/60 transition-colors bg-white/5"
+            >
+              <span>RESUME</span>
+              <FileText size={12} className="text-[#F04B36]" />
+            </a>
+
             {/* Availability Indicator */}
-            <div className="h-4 w-[1px] bg-white/10 mx-1" />
+            <div className="h-4 w-[1px] bg-white/10" />
             <div className="flex items-center gap-2 font-mono text-[11px] tracking-widest text-[#858585] border border-white/10 px-3 py-1.5 rounded-full bg-black/40">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F04B36] opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F04B36]"></span>
               </span>
-              <span className="text-[#F5F5F5] text-[10px] uppercase font-medium">AVAILABLE FOR WORK</span>
+              <span className="text-[#F5F5F5] text-[10px] uppercase font-medium">AVAILABLE</span>
             </div>
           </nav>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-3 md:hidden">
-            <span className="relative flex h-2 w-2">
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#F04B36]"></span>
-            </span>
+            <a
+              href={PERSONAL_INFO.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 rounded border border-white/10 font-mono text-[11px] text-[#F5F5F5] bg-black/40"
+            >
+              CV
+            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="text-[#F5F5F5] hover:text-[#F04B36] p-1.5 focus:outline-none"
@@ -120,6 +135,16 @@ export default function Navbar() {
                   <span className="font-mono text-xs text-[#858585]">0{idx + 1}</span>
                 </a>
               ))}
+              <a
+                href={PERSONAL_INFO.resumeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="font-display text-2xl font-bold tracking-tight text-[#F04B36] hover:text-white transition-colors flex items-center justify-between border-b border-white/[0.06] pb-4"
+              >
+                <span>DOWNLOAD RESUME (PDF)</span>
+                <FileText size={18} />
+              </a>
             </div>
 
             <div className="border-t border-white/10 pt-6 font-mono text-xs text-[#858585] space-y-2">

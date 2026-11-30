@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, RotateCcw, Sparkles, FileText } from 'lucide-react';
 import ParticlePortrait from './ParticlePortrait';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -122,7 +122,7 @@ export default function Hero({ isTriggered = true }) {
           >
             <div className="flex items-center gap-2.5 font-mono text-xs sm:text-sm text-[#F5F5F5] tracking-wider">
               <span className="w-2 h-2 rounded-full bg-[#F04B36] animate-pulse" />
-              <span className="font-semibold uppercase tracking-[0.2em]">AI ENGINEER</span>
+              <span className="font-semibold uppercase tracking-[0.2em]">GENERATIVE AI ENGINEER</span>
               <span className="text-[#858585]">&bull;</span>
               <span className="text-[#858585] uppercase tracking-[0.15em]">FULL-STACK DEVELOPER</span>
             </div>
@@ -130,33 +130,49 @@ export default function Hero({ isTriggered = true }) {
             <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-[#858585] tracking-widest uppercase">
               <span>HYDERABAD, IN</span>
               <span className="text-white/20">&bull;</span>
-              <span className="text-[#F04B36]">AVAILABLE</span>
+              <span className="text-[#F04B36]">AVAILABLE FOR HIRE</span>
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Hero Bottom Bar / Exploration CTA matching cinematic minimalism */}
-      <div className="w-full max-w-5xl mx-auto px-6 flex items-center justify-between pb-6 sm:pb-8 z-20 border-t border-white/[0.06] pt-3.5 sm:pt-4 pointer-events-auto">
-        <p className="font-mono text-[11px] text-[#858585] tracking-widest uppercase hidden md:block max-w-md pointer-events-none">
-          &ldquo;{PERSONAL_INFO.shortIntro}&rdquo;
-        </p>
+      {/* Hero Bottom Bar / Headline, Concise Description & CTAs */}
+      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between pb-6 sm:pb-8 z-20 border-t border-white/[0.06] pt-3 sm:pt-4 pointer-events-auto gap-3 md:gap-4">
+        <div className="hidden md:block max-w-lg pointer-events-none text-left">
+          <p className="font-mono text-xs font-bold text-white tracking-wider uppercase mb-0.5">
+            {PERSONAL_INFO.headline}
+          </p>
+          <p className="font-sans text-[11px] text-[#A0A0A0] leading-relaxed line-clamp-2">
+            {PERSONAL_INFO.subDescription}
+          </p>
+        </div>
 
-        <div className="flex items-center gap-4 mx-auto md:mx-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 mx-auto md:mx-0">
           <a
-            href="#intro"
-            className="group inline-flex items-center gap-2.5 px-5 py-2.5 bg-[#F5F5F5] text-[#050505] font-mono text-xs tracking-[0.2em] uppercase font-bold hover:bg-[#F04B36] hover:text-white transition-all duration-300 rounded-md shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+            href="#work"
+            className="group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 bg-[#F5F5F5] text-[#050505] font-mono text-xs tracking-[0.18em] uppercase font-bold hover:bg-[#F04B36] hover:text-white transition-all duration-300 rounded-md shadow-[0_0_20px_rgba(255,255,255,0.15)]"
           >
-            <span>EXPLORE WORK</span>
+            <span>EXPLORE PROJECTS</span>
             <ArrowDown size={14} className="group-hover:translate-y-0.5 transition-transform" />
           </a>
 
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 border border-white/20 text-[#F5F5F5] font-mono text-xs tracking-[0.2em] uppercase font-medium hover:border-[#F04B36] hover:text-[#F04B36] transition-all duration-300 bg-black/40 rounded-md"
+            className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 border border-white/20 text-[#F5F5F5] font-mono text-xs tracking-[0.18em] uppercase font-medium hover:border-[#F04B36] hover:text-[#F04B36] transition-all duration-300 bg-black/40 rounded-md"
           >
-            <span>CONTACT</span>
+            <span>GET IN TOUCH</span>
             <ArrowUpRight size={14} />
+          </a>
+
+          <a
+            href={PERSONAL_INFO.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 border border-white/10 text-[#A0A0A0] font-mono text-xs tracking-[0.15em] uppercase hover:text-white hover:border-[#F04B36]/60 transition-all duration-300 bg-black/40 rounded-md"
+            title="Open / Download Bharath Kunde's Resume (PDF)"
+          >
+            <span>RESUME</span>
+            <FileText size={13} className="text-[#F04B36]" />
           </a>
         </div>
       </div>
