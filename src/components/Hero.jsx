@@ -101,25 +101,32 @@ export default function Hero({ isTriggered = true }) {
             PORTFOLIO
           </motion.h1>
 
-          {/* Subtitle Aligned under PORTFOLIO */}
+          {/* Professional Identity Subtitle Aligned under PORTFOLIO */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between pt-2 sm:pt-3.5 px-2 sm:px-6 gap-2 sm:gap-0 pointer-events-none text-center sm:text-left"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-4xl flex flex-col items-center justify-center pt-2 sm:pt-3 px-2 sm:px-6 pointer-events-none text-center space-y-1 sm:space-y-1.5"
           >
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs md:text-sm text-[#F5F5F5] tracking-wider">
+            {/* Primary Professional Identity Statement */}
+            <div className="flex items-center justify-center gap-2 sm:gap-2.5 font-display sm:font-mono font-bold text-xs xs:text-sm sm:text-base md:text-lg text-white tracking-[0.14em] sm:tracking-[0.18em] uppercase">
               <span className="w-2 h-2 rounded-full bg-[#F04B36] animate-pulse shrink-0" />
-              <span className="font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-white">GENERATIVE AI ENGINEER</span>
-              <span className="text-[#858585] hidden xs:inline">&bull;</span>
-              <span className="text-[#A0A0A0] uppercase tracking-[0.12em] sm:tracking-[0.15em]">FULL-STACK DEVELOPER</span>
+              <span>I BUILD INTELLIGENCE INTO REALITY.</span>
             </div>
 
-            <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-[#A0A0A0] tracking-widest uppercase">
-              <span>HYDERABAD, IN</span>
-              <span className="text-white/30">&bull;</span>
-              <span className="text-[#F04B36] font-semibold">AVAILABLE FOR HIRE</span>
+            {/* Supporting Specialization Text */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 font-mono text-[10px] sm:text-xs text-[#A0A0A0] tracking-wider sm:tracking-widest uppercase">
+              <span className="text-[#C0C0C0]">GENERATIVE AI</span>
+              <span className="text-[#F04B36]">&bull;</span>
+              <span className="text-[#C0C0C0]">AUTONOMOUS SYSTEMS</span>
+              <span className="text-[#F04B36]">&bull;</span>
+              <span className="text-[#C0C0C0]">FULL-STACK ENGINEERING</span>
             </div>
+
+            {/* Small Description */}
+            <p className="font-sans text-[11px] sm:text-xs text-[#888888] tracking-wide max-w-md pt-0.5">
+              Turning complex ideas into intelligent, practical systems.
+            </p>
           </motion.div>
         </div>
       </div>
@@ -128,10 +135,10 @@ export default function Hero({ isTriggered = true }) {
       <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between pb-6 sm:pb-8 z-20 border-t border-white/[0.06] pt-3 sm:pt-4 pointer-events-auto gap-3 md:gap-4">
         <div className="hidden md:block max-w-lg pointer-events-none text-left">
           <p className="font-mono text-xs font-bold text-white tracking-wider uppercase mb-0.5">
-            {PERSONAL_INFO.headline}
+            I BUILD INTELLIGENCE INTO REALITY.
           </p>
           <p className="font-sans text-[11px] text-[#A0A0A0] leading-relaxed line-clamp-2">
-            {PERSONAL_INFO.subDescription}
+            Turning complex ideas into intelligent, practical systems.
           </p>
         </div>
 
