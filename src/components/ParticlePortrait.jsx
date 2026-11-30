@@ -115,7 +115,7 @@ export default function ParticlePortrait({
     img.onload = () => {
       if (isDisposed) return;
 
-      const sampleW = 220;
+      const sampleW = 230;
       const sampleH = 330;
       const canvas = document.createElement('canvas');
       canvas.width = sampleW;
