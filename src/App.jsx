@@ -14,12 +14,20 @@ import SpotlightIntro from './components/SpotlightIntro';
 
 export default function App() {
   const [showIntro, setShowIntro] = useState(() => {
-    // Only show on first visit in the session
-    return !sessionStorage.getItem('intro_seen');
+    if (typeof window !== 'undefined') {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion) return false;
+      try {
+        return !sessionStorage.getItem('intro_seen');
+      } catch {
+        return false;
+      }
+    }
+    return false;
   });
 
-  // Trigger particle swarm immediately once Spotlight reaches PORTFOLIO
-  const [isParticleTriggered, setIsParticleTriggered] = useState(!showIntro);
+  // Hero particle swarm triggers immediately from time 0 so homepage is never delayed
+  const [isParticleTriggered, setIsParticleTriggered] = useState(true);
 
   const handlePortfolioReached = () => {
     setIsParticleTriggered(true);
@@ -28,7 +36,11 @@ export default function App() {
   const handleIntroComplete = () => {
     setShowIntro(false);
     setIsParticleTriggered(true);
-    sessionStorage.setItem('intro_seen', 'true');
+    try {
+      sessionStorage.setItem('intro_seen', 'true');
+    } catch {
+      // Safe fallback
+    }
   };
 
   useEffect(() => {

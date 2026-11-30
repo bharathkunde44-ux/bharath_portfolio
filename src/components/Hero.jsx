@@ -5,8 +5,6 @@ import ParticlePortrait from './ParticlePortrait';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 export default function Hero({ isTriggered = true }) {
-  const [displayText, setDisplayText] = useState('PORTFOLIO');
-  const [isGlitching, setIsGlitching] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
   const [isCrossfaded, setIsCrossfaded] = useState(false);
 
@@ -18,19 +16,10 @@ export default function Hero({ isTriggered = true }) {
     setIsCrossfaded(true);
   }, []);
 
-  // Replay particle swarm from all off-screen edges and seamless crossfade
+  // Replay particle swarm smoothly without text glitching or broken states
   const handleReplay = () => {
     setIsCrossfaded(false);
-    setIsGlitching(true);
-    setDisplayText('BHARATH');
-    setTimeout(() => {
-      setDisplayText('PORTFOLIO');
-      setTimeout(() => {
-        setDisplayText('PORTFOLIO');
-        setIsGlitching(false);
-        setReplayKey((prev) => prev + 1);
-      }, 300);
-    }, 350);
+    setReplayKey((prev) => prev + 1);
   };
 
   return (
@@ -104,33 +93,32 @@ export default function Hero({ isTriggered = true }) {
         {/* Oversized Metallic Headline: PORTFOLIO Superimposed across lower chest */}
         <div className="relative z-20 w-full flex flex-col items-center">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className={`font-display text-5xl sm:text-6xl md:text-7xl lg:text-[6.2vw] xl:text-[6.8rem] font-black tracking-[-0.03em] uppercase leading-[0.85] text-center bg-gradient-to-b from-white via-[#eeeeee] to-[#888888] bg-clip-text text-transparent drop-shadow-[0_15px_40px_rgba(0,0,0,0.95)] transition-all duration-300 pointer-events-none ${isGlitching ? 'opacity-70 blur-[1px] translate-x-1' : 'opacity-100 blur-0 translate-x-0'
-              }`}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.8vw] xl:text-[6.5rem] font-black tracking-normal sm:tracking-tight uppercase leading-none py-1 overflow-visible text-center bg-gradient-to-b from-white via-[#eeeeee] to-[#888888] bg-clip-text text-transparent drop-shadow-[0_15px_40px_rgba(0,0,0,0.95)] pointer-events-none"
           >
-            {displayText}
+            PORTFOLIO
           </motion.h1>
 
-          {/* Subtitle Aligned under PORTFOLIO matching frame 11s */}
+          {/* Subtitle Aligned under PORTFOLIO */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.45 }}
-            className="w-full max-w-4xl flex items-center justify-between pt-2.5 sm:pt-3 px-2 sm:px-6 pointer-events-none"
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between pt-2 sm:pt-3.5 px-2 sm:px-6 gap-2 sm:gap-0 pointer-events-none text-center sm:text-left"
           >
-            <div className="flex items-center gap-2.5 font-mono text-xs sm:text-sm text-[#F5F5F5] tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-[#F04B36] animate-pulse" />
-              <span className="font-semibold uppercase tracking-[0.2em]">GENERATIVE AI ENGINEER</span>
-              <span className="text-[#858585]">&bull;</span>
-              <span className="text-[#858585] uppercase tracking-[0.15em]">FULL-STACK DEVELOPER</span>
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5 font-mono text-[11px] sm:text-xs md:text-sm text-[#F5F5F5] tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#F04B36] animate-pulse shrink-0" />
+              <span className="font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-white">GENERATIVE AI ENGINEER</span>
+              <span className="text-[#858585] hidden xs:inline">&bull;</span>
+              <span className="text-[#A0A0A0] uppercase tracking-[0.12em] sm:tracking-[0.15em]">FULL-STACK DEVELOPER</span>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-[#858585] tracking-widest uppercase">
+            <div className="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-[#A0A0A0] tracking-widest uppercase">
               <span>HYDERABAD, IN</span>
-              <span className="text-white/20">&bull;</span>
-              <span className="text-[#F04B36]">AVAILABLE FOR HIRE</span>
+              <span className="text-white/30">&bull;</span>
+              <span className="text-[#F04B36] font-semibold">AVAILABLE FOR HIRE</span>
             </div>
           </motion.div>
         </div>
