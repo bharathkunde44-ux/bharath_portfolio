@@ -27,3 +27,5 @@ dist-ssr
 # Vercel & Cache
 .vercel
 scratch/
+
+.vercel
