@@ -206,15 +206,28 @@ export default function SpotlightIntro({ onComplete, onPortfolioReached }) {
                   PORTFOLIO
                 </motion.h1>
 
-                {/* Requested Subtitle */}
-                <motion.p
+                {/* Professional Branding: Primary Statement + Supporting Line */}
+                <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.18 }}
-                  className="font-mono text-xs sm:text-sm tracking-[0.25em] text-[#A0A0A0] uppercase font-medium pt-1"
+                  transition={{ duration: 0.45, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex flex-col items-center justify-center space-y-1 sm:space-y-1.5 pt-1 px-4 text-center"
                 >
-                  AI ENGINEER &bull; FULL-STACK DEVELOPER
-                </motion.p>
+                  {/* Primary Statement */}
+                  <div className="flex items-center justify-center gap-2 sm:gap-2.5 font-display sm:font-mono font-bold text-xs xs:text-sm sm:text-base md:text-lg text-white tracking-[0.14em] sm:tracking-[0.18em] uppercase">
+                    <span className="w-2 h-2 rounded-full bg-[#F04B36] animate-pulse shrink-0" />
+                    <span>I BUILD INTELLIGENCE INTO REALITY.</span>
+                  </div>
+
+                  {/* Smaller Supporting Line */}
+                  <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 font-mono text-[10px] sm:text-xs text-[#A0A0A0] tracking-wider sm:tracking-widest uppercase">
+                    <span className="text-[#C0C0C0]">GENERATIVE AI</span>
+                    <span className="text-[#F04B36]">&bull;</span>
+                    <span className="text-[#C0C0C0]">AUTONOMOUS SYSTEMS</span>
+                    <span className="text-[#F04B36]">&bull;</span>
+                    <span className="text-[#C0C0C0]">FULL-STACK ENGINEERING</span>
+                  </div>
+                </motion.div>
               </motion.div>
             )}
           </AnimatePresence>

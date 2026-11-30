@@ -75,7 +75,7 @@ export default function Hero({ isTriggered = true }) {
         >
           <motion.img
             src="/images/hero_portrait.png"
-            alt="Bharath Kunde — AI Engineer & Full-Stack Developer"
+            alt="Bharath Kunde — I Build Intelligence Into Reality"
             initial={{ opacity: 0 }}
             animate={{ opacity: isCrossfaded ? 1 : 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
