@@ -106,7 +106,16 @@ function ProjectActions({ project }) {
       {project.github && (
         <ActionLink
           href={project.github}
-          label="GITHUB"
+          label={project.githubLabel || 'GITHUB'}
+          icon={Github}
+          variant="secondary"
+        />
+      )}
+
+      {project.githubSecondary && (
+        <ActionLink
+          href={project.githubSecondary}
+          label={project.githubSecondaryLabel || 'BACKEND REPO'}
           icon={Github}
           variant="secondary"
         />

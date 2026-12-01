@@ -50,17 +50,20 @@ export const SELECTED_WORKS = [
     title: "StudyAI",
     category: "AI-POWERED APPLICATION",
     layout: "medium",
-    status: "FULL-STACK // OPEN SOURCE",
+    status: "LIVE // PRODUCTION",
     description: "A multi-API AI-powered study platform designed to assist students through intelligent learning tools.",
-    tech: ["React", "Vite", "TypeScript", "Express", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
+    tech: ["React", "Vite", "TypeScript", "Express", "Supabase", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
     highlights: [
       "Modular task router balancing Gemini & Groq inference providers",
       "Dual learning modes, PDF document analysis & interactive quizzes"
     ],
     image: "/images/projects/studyai.webp",
     imageAlt: "StudyAI workspace featuring dual Friendly and Academic AI modes and study material navigation",
-    github: "https://github.com/bharathkunde44-ux/study_assistant",
-    availabilityLabel: "RUN LOCALLY"
+    demo: "https://study-ai-nine-chi.vercel.app/",
+    github: "https://github.com/bharathkunde44-ux/study_ai",
+    githubLabel: "FRONTEND REPO",
+    githubSecondary: "https://github.com/bharathkunde44-ux/study_ai_backend",
+    githubSecondaryLabel: "BACKEND REPO"
   },
   {
     id: "03",
@@ -141,7 +144,7 @@ export const PROJECTS = [
     category: "GENERATIVE AI PLATFORM",
     isFlagship: false,
     description: "A comprehensive AI study ecosystem integrating hot-swappable model provider architectures across Gemini and Groq for interactive concept explanation, document summarization, PDF learning workflows, and speech-to-text assistance.",
-    tech: ["React", "Vite", "TypeScript", "Express", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
+    tech: ["React", "Vite", "TypeScript", "Express", "Supabase", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
     image: "/images/projects/studyai.webp",
     featuredInStudio: true,
     highlights: [
@@ -149,8 +152,8 @@ export const PROJECTS = [
       "Document learning pipeline enabling students to query syllabus PDFs and extract structured study notes",
       "Interactive voice interface supporting speech-to-text query input and audible synthesized responses"
     ],
-    github: "https://github.com/bharathkunde44-ux/study_assistant",
-    demo: null,
+    github: "https://github.com/bharathkunde44-ux/study_ai",
+    demo: "https://study-ai-nine-chi.vercel.app/",
     caseStudy: {
       overview: "StudyAI addresses the friction of switching between multiple fragmented AI tools by combining document question-answering, multi-provider model generation, and audio interaction into a focused, unified student study console.",
       problem: "Generic chatbots lack document grounding, frequently hallucinate course details, and restrict users to single provider rate limits and latencies.",
@@ -451,7 +454,7 @@ export const CAPABILITIES = [
       id: "02",
       category: "Multi-API AI Study Platform",
       link: "#work",
-      github: "https://github.com/bharathkunde44-ux"
+      github: "https://github.com/bharathkunde44-ux/study_ai"
     }
   },
   {
