@@ -1,10 +1,9 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 export default function BreakItIfYouCan() {
   const canvasRef = useRef(null);
   const [activeBricks, setActiveBricks] = useState(247);
-  const [isBroken, setIsBroken] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -73,19 +72,64 @@ export default function BreakItIfYouCan() {
 
     let mouseX = width / 2;
     let animId;
+    let lastReportedBricks = particles.length;
 
-    const handleMouseMove = (e) => {
+    const updatePaddleFromClientX = (clientX) => {
       const rect = canvas.getBoundingClientRect();
       const scaleX = width / rect.width;
-      const x = (e.clientX - rect.left) * scaleX;
+      const x = (clientX - rect.left) * scaleX;
       paddleX = Math.max(10, Math.min(width - paddleWidth - 10, x - paddleWidth / 2));
       mouseX = x;
     };
 
+    const handleMouseMove = (e) => updatePaddleFromClientX(e.clientX);
+
+    const handleTouchMove = (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      updatePaddleFromClientX(e.touches[0].clientX);
+    };
+
+    const keys = { left: false, right: false };
+
+    const handleKeyDown = (e) => {
+      const playSection = canvas.closest('#play');
+      const isActive =
+        document.activeElement === canvas ||
+        (playSection && playSection.contains(document.activeElement));
+      if (!isActive) return;
+
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        e.preventDefault();
+        keys.left = true;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        e.preventDefault();
+        keys.right = true;
+      }
+    };
+
+    const handleKeyUp = (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+        keys.left = false;
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+        keys.right = false;
+      }
+    };
+
     canvas.addEventListener('mousemove', handleMouseMove);
+    canvas.addEventListener('touchstart', handleTouchMove, { passive: true });
+    canvas.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
 
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
+
+      if (keys.left) {
+        paddleX = Math.max(10, paddleX - 9);
+      }
+      if (keys.right) {
+        paddleX = Math.min(width - paddleWidth - 10, paddleX + 9);
+      }
 
       // Draw subtle grid lines
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
@@ -186,7 +230,10 @@ export default function BreakItIfYouCan() {
         ctx.fillRect(p.x, p.y, p.size, p.size);
       }
 
-      setActiveBricks(unbroken);
+      if (unbroken !== lastReportedBricks) {
+        lastReportedBricks = unbroken;
+        setActiveBricks(unbroken);
+      }
       animId = requestAnimationFrame(animate);
     };
 
@@ -204,49 +251,58 @@ export default function BreakItIfYouCan() {
       ball.y = height - 40;
       ball.vy = -3.5;
       ball.vx = 3.5;
+      lastReportedBricks = particles.length;
       setActiveBricks(particles.length);
     };
 
     return () => {
       cancelAnimationFrame(animId);
       canvas.removeEventListener('mousemove', handleMouseMove);
+      canvas.removeEventListener('touchstart', handleTouchMove);
+      canvas.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+      delete window.__resetBreakout;
     };
   }, []);
 
   return (
-    <section id="play" className="relative py-28 border-b border-white/[0.08] bg-[#070707] select-none">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 space-y-12">
-        {/* Section Header matching frame 30s */}
+    <section id="play" className="relative py-24 sm:py-28 border-b border-white/[0.08] bg-[#070707] select-none">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-10 sm:space-y-12">
+        {/* Section Header */}
         <div className="text-center space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-black border border-white/10 rounded-full font-mono text-[11px] text-[#858585] tracking-widest uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F04B36] animate-pulse" />
-            <span>INTERACTIVE CANVAS SHOWCASE</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-black border border-white/10 rounded-full font-mono text-[11px] text-[#858585] tracking-[0.2em] uppercase">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F04B36] animate-pulse motion-reduce:animate-none" aria-hidden="true" />
+            <span>02 / INTERACTIVE LAB</span>
           </div>
 
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#F5F5F5] uppercase">
-            BREAK IT IF YOU CAN
+            BREAK IT IF YOU CAN.
           </h2>
 
-          <p className="font-mono text-xs text-[#858585] tracking-widest uppercase max-w-xl mx-auto">
-            Break the barrier. Autonomous, resilient systems. Move your mouse or use arrow keys to steer the paddle.
+          <p className="font-mono text-xs text-[#858585] tracking-[0.2em] uppercase max-w-xl mx-auto">
+            TAKE A BREAK. TEST YOUR REFLEXES.
           </p>
         </div>
 
-        {/* Physics Box Frame matching frame 30s */}
-        <div className="relative w-full max-w-5xl mx-auto bg-[#0a0a0a] border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl overflow-hidden">
-          {/* Top Bar inside Box matching frame 30s */}
-          <div className="w-full flex items-center justify-between font-mono text-xs text-[#858585] pb-4 mb-4 border-b border-white/[0.08]">
-            <div className="flex items-center gap-3">
-              <span className="text-[#858585] font-semibold tracking-wider">DESTRUCTIBLE 5X7 ASCII BITMAP FONT MATRIX</span>
+        {/* Physics Box Frame matching existing interactive design */}
+        <div className="relative w-full max-w-5xl mx-auto bg-[#0a0a0a] border border-white/15 rounded-2xl p-4 sm:p-8 shadow-2xl overflow-hidden">
+          {/* Top Bar inside Box */}
+          <div className="w-full flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-[#858585] pb-4 mb-4 border-b border-white/[0.08]">
+            <div className="flex items-center gap-3 min-w-0">
+              <span className="text-[#858585] font-semibold tracking-wider text-[11px] sm:text-xs">
+                DESTRUCTIBLE BITMAP MATRIX &bull; BRICKS: {activeBricks}
+              </span>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3 sm:gap-4">
               <span className="text-[11px] text-[#858585]">BALLS: 1 / 1</span>
               <button
+                type="button"
                 onClick={() => window.__resetBreakout && window.__resetBreakout()}
-                className="flex items-center gap-1.5 px-3 py-1 bg-black border border-white/15 hover:border-[#F04B36] text-[11px] text-[#F5F5F5] uppercase tracking-wider rounded transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-black border border-white/15 hover:border-[#F04B36] text-[11px] text-[#F5F5F5] uppercase tracking-wider rounded transition-colors focus-visible:outline-2 focus-visible:outline-[#F04B36] focus-visible:outline-offset-2"
               >
-                <RotateCcw size={12} />
+                <RotateCcw size={12} aria-hidden="true" />
                 <span>RESET</span>
               </button>
             </div>
@@ -256,14 +312,16 @@ export default function BreakItIfYouCan() {
           <div className="w-full flex justify-center py-2">
             <canvas
               ref={canvasRef}
-              className="cursor-crosshair w-full h-auto"
+              tabIndex={0}
+              aria-label="Break It If You Can breakout game canvas. Move pointer, swipe on touch devices, or focus canvas and press left and right arrow keys to steer paddle."
+              className="cursor-crosshair w-full h-auto touch-none focus:outline-none focus-visible:ring-1 focus-visible:ring-[#F04B36] rounded"
               style={{ maxWidth: '900px', aspectRatio: '900/360' }}
             />
           </div>
 
-          {/* Bottom Bar Info matching frame 30s */}
-          <div className="pt-4 border-t border-white/[0.06] flex items-center justify-between font-mono text-[10px] text-[#858585] uppercase tracking-widest">
-            <span>&bull; REAL-TIME GRAVITY &amp; VELOCITY IMPULSE</span>
+          {/* Bottom Bar Info */}
+          <div className="pt-4 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-[#858585] uppercase tracking-widest">
+            <span>&bull; MOUSE, TOUCH OR ARROW KEYS</span>
             <span className="text-[#F04B36] font-mono tracking-widest">[ CLICK OR MOVE TO PLAY ]</span>
           </div>
         </div>

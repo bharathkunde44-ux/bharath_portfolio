@@ -26,6 +26,81 @@ export const PERSONAL_INFO = {
   resumeUrl: "/Bharath_Kunde_Resume.pdf",
 };
 
+export const SELECTED_WORKS = [
+  {
+    id: "01",
+    title: "ERP Automation Agent",
+    category: "AUTONOMOUS AI SYSTEM",
+    layout: "featured",
+    status: "LOCAL DAEMON // ACTIVE",
+    description: "An intelligent ERP automation system designed to monitor assignments, track deadlines, process assessment files and support approval-based workflows.",
+    tech: ["Node.js", "Playwright", "Groq SDK", "Express", "SQLite", "Nodemailer", "WhatsApp API", "Telegram Bot API"],
+    highlights: [
+      "Persistent Playwright browser automation monitoring university ERP deadlines",
+      "Deep local PDF & DOCX extraction with Groq tool-calling subject matching",
+      "Human-in-the-loop approval gate prior to submission workflows"
+    ],
+    image: "/images/projects/erp-agent.webp",
+    imageAlt: "ERP Automation Agent running Playwright portal inspection and highlighting pending lab report assessment",
+    github: "https://github.com/bharathkunde44-ux/ERP_AGENT",
+    availabilityLabel: "LOCAL DAEMON"
+  },
+  {
+    id: "02",
+    title: "StudyAI",
+    category: "AI-POWERED APPLICATION",
+    layout: "medium",
+    status: "FULL-STACK // OPEN SOURCE",
+    description: "A multi-API AI-powered study platform designed to assist students through intelligent learning tools.",
+    tech: ["React", "Vite", "TypeScript", "Express", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
+    highlights: [
+      "Modular task router balancing Gemini & Groq inference providers",
+      "Dual learning modes, PDF document analysis & interactive quizzes"
+    ],
+    image: "/images/projects/studyai.webp",
+    imageAlt: "StudyAI workspace featuring dual Friendly and Academic AI modes and study material navigation",
+    github: "https://github.com/bharathkunde44-ux/study_assistant",
+    availabilityLabel: "RUN LOCALLY"
+  },
+  {
+    id: "03",
+    title: "KarigarX",
+    category: "MULTIMODAL AI PRODUCT",
+    layout: "medium",
+    status: "SIH PROTOTYPE // LOCAL BUILD",
+    description: "An AI-powered market linkage and multimodal cataloging platform designed to support Indian artisans.",
+    tech: ["React", "TypeScript", "Vite", "Node.js", "Express", "Prisma", "SQLite", "Sharp", "Zod"],
+    highlights: [
+      "Voice-assisted catalog creation with translations in 5+ Indian languages",
+      "Sharp image quality audit, enhancement pipeline & fair-price estimator"
+    ],
+    image: "/images/projects/karigarx.webp",
+    imageAlt: "KarigarX artisan market linkage landing page highlighting direct fair-wage settlements and multilingual catalog support",
+    availabilityLabel: "LOCAL PROTOTYPE"
+  },
+  {
+    id: "04",
+    title: "SecureVision",
+    category: "FULL-STACK WEB APPLICATION",
+    layout: "wide",
+    status: "LIVE // PRODUCTION",
+    subtitle: "Deployed for Vishwa Technologies",
+    description: "A CCTV service booking and management platform with customer-facing and administrative functionality.",
+    tech: ["React", "Vite", "Tailwind CSS", "Express", "MySQL", "JWT", "Nodemailer", "Recharts"],
+    highlights: [
+      "Multi-step CCTV service booking, maintenance ticketing & instant quotes",
+      "Dedicated JWT-protected Admin Portal with booking pipeline & analytics",
+      "MySQL relational backend with Nodemailer alerts & API rate limiting"
+    ],
+    image: "/images/projects/securevision.webp",
+    imageAlt: "SecureVision CCTV booking and live security monitoring interface deployed at Vishwa Technologies",
+    github: "https://github.com/bharathkunde44-ux/vishwa-technologies",
+    demo: "https://vishwa-technologies.onrender.com",
+    exploreUrl: "https://vishwa-technologies-admin.onrender.com",
+    exploreLabel: "ADMIN PORTAL"
+  }
+];
+
 export const PROJECTS = [
   {
     id: "01",
@@ -33,18 +108,18 @@ export const PROJECTS = [
     tagline: "Autonomous Browser Agent & Assignment Workflow Engine",
     category: "FLAGSHIP // AUTONOMOUS AI AGENT",
     isFlagship: true,
-    description: "An AI-powered ERP automation system engineered to monitor institutional college assignment portals, analyze requirement rubrics, detect relevant assessment files, dispatch multi-channel deadline alerts, and execute approval-based automated workflows.",
-    tech: ["Python", "Node.js", "Playwright", "Puppeteer", "Gemini API", "WhatsApp API", "Telegram Bot API", "SQLite"],
-    image: "/images/projects/erp-agent.png",
+    description: "An intelligent ERP automation system engineered to monitor institutional college assignment portals, analyze local PDF/DOCX documents, dispatch Email and WhatsApp deadline alerts, and support approval-based submission workflows.",
+    tech: ["Node.js", "Playwright", "Groq SDK", "Express", "SQLite", "Nodemailer", "WhatsApp API", "Telegram Bot API"],
+    image: "/images/projects/erp-agent.webp",
     featuredInStudio: true,
     highlights: [
-      "Headless browser automation via Playwright/Puppeteer monitoring assignment deadlines without manual portal logins",
-      "Multi-channel deadline notifications dispatched to WhatsApp and Email with automated Telegram backup channel",
-      "Human-in-the-loop approval gate ensuring strict user authorization before any submission-related action",
-      "Document ingestion pipeline automatically downloading and parsing academic assessment files and rubrics"
+      "Headless browser automation via Playwright monitoring assignment deadlines with persistent session state",
+      "Multi-channel deadline notifications dispatched via Nodemailer, WhatsApp API & Telegram fallback",
+      "Human-in-the-loop approval gate ensuring strict user authorization before submission actions",
+      "Document ingestion pipeline parsing .pdf and .docx assessment files via pdf-parse and Mammoth"
     ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
+    github: "https://github.com/bharathkunde44-ux/ERP_AGENT",
+    demo: null,
     caseStudy: {
       overview: "College ERP portals frequently suffer from confusing user interfaces, multi-step navigation, and no push notifications for looming assignment deadlines. The ERP Automation Agent was built as an autonomous background daemon that logs into the portal deterministically, parses assignment schedules with AI, and notifies the student well in advance with clear action items.",
       problem: "Students frequently miss deadlines or spend hours manually checking disparate course dashboards. Standard calendar apps cannot automatically parse unstructured course assessment files or track portal submission statuses.",
@@ -66,16 +141,16 @@ export const PROJECTS = [
     category: "GENERATIVE AI PLATFORM",
     isFlagship: false,
     description: "A comprehensive AI study ecosystem integrating hot-swappable model provider architectures across Gemini and Groq for interactive concept explanation, document summarization, PDF learning workflows, and speech-to-text assistance.",
-    tech: ["React", "Vite", "Node.js", "Express", "Gemini API", "Groq API", "PDF RAG", "Web Speech API"],
-    image: "/images/projects/studyai.png",
+    tech: ["React", "Vite", "TypeScript", "Express", "Gemini API", "Groq API", "Three.js", "pdfjs-dist"],
+    image: "/images/projects/studyai.webp",
     featuredInStudio: true,
     highlights: [
       "Multi-provider LLM gateway leveraging Google Gemini and high-throughput Groq inference",
       "Document learning pipeline enabling students to query syllabus PDFs and extract structured study notes",
       "Interactive voice interface supporting speech-to-text query input and audible synthesized responses"
     ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
+    github: "https://github.com/bharathkunde44-ux/study_assistant",
+    demo: null,
     caseStudy: {
       overview: "StudyAI addresses the friction of switching between multiple fragmented AI tools by combining document question-answering, multi-provider model generation, and audio interaction into a focused, unified student study console.",
       problem: "Generic chatbots lack document grounding, frequently hallucinate course details, and restrict users to single provider rate limits and latencies.",
@@ -96,8 +171,8 @@ export const PROJECTS = [
     category: "MULTIMODAL AI & SOCIAL IMPACT",
     isFlagship: false,
     description: "An AI-powered market linkage and multimodal cataloging platform created for Indian artisans. Translates raw craft imagery into localized catalog metadata, fair-pricing guidance, and direct buyer discovery channels.",
-    tech: ["Python", "Computer Vision", "PyTorch", "React", "Node.js", "Multilingual OCR", "FastAPI"],
-    image: "/images/projects/karigarx.jpg",
+    tech: ["React", "TypeScript", "Vite", "Node.js", "Express", "Prisma", "SQLite", "Sharp", "Zod"],
+    image: "/images/projects/karigarx.webp",
     featuredInStudio: false,
     highlights: [
       "Multimodal image analysis extracting craft categories, material textures, and artisan techniques",
@@ -181,15 +256,15 @@ export const PROJECTS = [
     isFlagship: false,
     description: "Corporate presence and client administration portal for a security surveillance company, featuring real-time project portfolios, booking dispatch, and management workflows.",
     tech: ["React", "Node.js", "Express", "REST APIs", "Tailwind CSS", "Admin Dashboard"],
-    image: "/images/projects/vishwa.png",
+    image: "/images/projects/securevision.webp",
     featuredInStudio: false,
     highlights: [
       "Corporate service showcase with sector-specific case studies",
       "Role-based administrative control pane for quote approvals",
       "Automated lead capture with instant email notification webhooks"
     ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
+    github: "https://github.com/bharathkunde44-ux/vishwa-technologies",
+    demo: "https://vishwa-technologies.onrender.com",
     caseStudy: {
       overview: "Commercial client portal built for Vishwa Technologies to modernize their customer booking pipeline, display security camera installation tiers, and streamline administrative lead management.",
       problem: "Customer inquiries were previously tracked in manual spreadsheets with high drop-off rates and delayed response times.",
