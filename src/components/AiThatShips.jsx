@@ -50,7 +50,7 @@ export default function AiThatShips() {
                 >
                   <div className="flex items-center justify-between font-mono text-xs">
                     <span className={isSelected ? 'text-[#F04B36] font-bold' : 'text-[#858585]'}>
-                      0{p.id} // AGENT
+                      {p.id} // SYSTEM
                     </span>
                     <span className="text-[10px] tracking-widest uppercase text-[#858585]">
                       {p.category.split('/')[0]}
@@ -82,38 +82,74 @@ export default function AiThatShips() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
                   <div className="space-y-1">
                     <span className="font-mono text-xs text-[#F04B36] tracking-[0.2em] uppercase">
-                      SYSTEM SPECIFICATION // 0{current.id}
+                      SYSTEM SPECIFICATION // {current.id}
                     </span>
                     <h4 className="font-display text-3xl sm:text-4xl font-black text-[#F5F5F5] uppercase">
                       {current.title}
                     </h4>
                   </div>
-                  <a
-                    href={current.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 border border-white/15 rounded-lg font-mono text-xs tracking-widest text-[#F5F5F5] hover:border-[#F04B36] hover:text-[#F04B36] transition-colors self-start sm:self-auto bg-black/40"
-                  >
-                    <span>SOURCE REPO</span>
-                    <ArrowUpRight size={14} />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0 self-start sm:self-auto">
+                    {current.demo && (
+                      <a
+                        href={current.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 bg-[#F5F5F5] text-[#050505] font-bold rounded-lg font-mono text-xs tracking-widest hover:bg-[#F04B36] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>LIVE DEMO</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    )}
+                    {current.github ? (
+                      <a
+                        href={current.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 border border-white/15 rounded-lg font-mono text-xs tracking-widest text-[#F5F5F5] hover:border-[#F04B36] hover:text-[#F04B36] transition-colors bg-black/40 whitespace-nowrap shrink-0"
+                      >
+                        <span>SOURCE REPO</span>
+                        <ArrowUpRight size={14} />
+                      </a>
+                    ) : (
+                      <span className="inline-flex items-center gap-2 px-3.5 py-2 border border-[#F04B36]/30 bg-[#F04B36]/10 rounded-lg font-mono text-[11px] tracking-widest text-[#F04B36] whitespace-nowrap shrink-0">
+                        IN DEVELOPMENT
+                      </span>
+                    )}
+                  </div>
                 </div>
 
                 {/* Studio Large Graphic Preview */}
                 <div className="relative aspect-[16/9] bg-[#050505] border border-white/10 rounded-xl overflow-hidden group">
-                  <img
-                    src={current.image}
-                    alt={current.title}
-                    className="w-full h-full object-cover filter contrast-115 group-hover:scale-102 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                  {current.isInProgress ? (
+                    <div className="w-full h-full flex flex-col justify-between p-6 sm:p-8 bg-[#060606]">
+                      <div className="flex items-center justify-between font-mono text-[11px] text-[#858585] border-b border-white/[0.08] pb-3">
+                        <span>{current.title} // FOUNDATION STAGE</span>
+                        <span className="text-[#F04B36] font-semibold">UNDERGOING ACTIVE BUILD</span>
+                      </div>
+                      <div className="space-y-3 my-auto font-mono text-xs sm:text-sm text-[#A0A0A0]">
+                        <p className="text-[#F5F5F5]">&gt; Supervisor &amp; model router architecture in progress</p>
+                        <p>&gt; FastAPI + Pydantic verification contracts under active milestone work</p>
+                        <p className="text-[#858585]">&gt; Public deployment and repository release pending completion</p>
+                      </div>
+                      <div className="h-8" />
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src={current.image}
+                        alt={current.title}
+                        className="w-full h-full object-cover object-top filter contrast-110 group-hover:scale-102 transition-transform duration-700"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
+                    </>
+                  )}
                   <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between font-mono text-xs text-[#858585] bg-black/85 backdrop-blur-md px-4 py-2 border border-white/10 rounded-lg">
                     <span className="text-[#F5F5F5] font-semibold flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#F04B36]" />
                       ENGINEERING BLUEPRINT
                     </span>
                     <span className="text-[10px] uppercase tracking-widest text-[#F04B36]">
-                      BENCHMARKS VERIFIED
+                      {current.statusLabel || 'PRODUCTION SYSTEM'}
                     </span>
                   </div>
                 </div>

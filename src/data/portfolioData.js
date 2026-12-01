@@ -101,6 +101,25 @@ export const SELECTED_WORKS = [
     demo: "https://vishwa-technologies.onrender.com",
     exploreUrl: "https://vishwa-technologies-admin.onrender.com",
     exploreLabel: "ADMIN PORTAL"
+  },
+  {
+    id: "05",
+    title: "Smart CCTV Booking Portal",
+    category: "FULL-STACK WEB APPLICATION",
+    layout: "wide-alt",
+    status: "LIVE // DEPLOYED",
+    subtitle: "THRINAINA Electronic Security System",
+    description: "End-to-end CCTV installation booking and maintenance portal featuring tiered surveillance packages, maintenance request uploads, and automated email confirmations.",
+    tech: ["React", "Tailwind CSS", "Framer Motion", "Node.js", "Express", "MySQL", "Nodemailer"],
+    highlights: [
+      "Service booking engine covering New Installation, Repair, Maintenance & Camera Upgrades",
+      "Maintenance portal supporting issue image uploads via Multer & MySQL persistence",
+      "Security-hardened Express 5 REST backend with Helmet, rate limiting & Nodemailer alerts"
+    ],
+    image: "/images/projects/cctv-booking.webp",
+    imageAlt: "Smart CCTV Booking Portal homepage featuring installation booking and live security zone status panel",
+    github: "https://github.com/bharathkunde44-ux/cctv-booking-project",
+    demo: "https://cctv-booking-project.onrender.com"
   }
 ];
 
@@ -200,55 +219,58 @@ export const PROJECTS = [
   {
     id: "04",
     title: "AEGIS",
-    tagline: "Autonomous AI Engineering Operating System",
-    category: "AI SYSTEM / AUTONOMOUS OS",
+    tagline: "Autonomous AI Engineering OS (Architecture in Progress)",
+    category: "IN DEVELOPMENT // AUTONOMOUS AI OS",
+    statusLabel: "IN PROGRESS // UNDERGOING BUILD",
+    isInProgress: true,
     isFlagship: false,
-    description: "Multi-agent autonomous engineering operating system that takes high-level software requirements, synthesizes code, iteratively debugs errors, and runs automated sandbox verification.",
-    tech: ["Python", "FastAPI", "Multi-Agent DAG", "AST Parser", "Sandbox Runtime", "OpenRouter"],
+    description: "Multi-agent autonomous engineering operating system currently undergoing active architecture and milestone development—designed to plan tasks, author code, iteratively debug errors, and run sandbox verification.",
+    tech: ["Python", "FastAPI", "Uvicorn", "HTTPX", "Pydantic", "Pytest"],
     image: "/images/projects/aegis.png",
     featuredInStudio: true,
     highlights: [
-      "Dependency DAG planning with autonomous error recovery and self-healing loops",
-      "Isolated code execution sandbox with real-time test telemetry and output assertion",
-      "Multi-agent supervisor pattern with automated rollback safeguards"
+      "Supervisor agent & model routing architecture actively under development",
+      "Isolated execution sandbox & automated Pytest verification contracts",
+      "Foundation milestones in progress with typed Pydantic schemas"
     ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
+    github: null,
+    demo: null,
     caseStudy: {
-      overview: "AEGIS explores autonomous cognitive execution by decomposing user specifications into directed acyclic dependency graphs (DAG), assigning subtasks to specialized code agents, and validating outputs in isolated execution sandboxes.",
+      overview: "AEGIS explores autonomous cognitive execution by decomposing user specifications into structured plans, assigning subtasks to specialized code agents, and validating outputs in isolated execution sandboxes.",
       problem: "Monolithic LLM code prompts frequently fail when building multi-file projects due to lost context and inability to verify runtime behavior.",
       architecture: "Supervisor agent creates an execution plan, delegates code authoring to specialized coder agents, and feeds errors back into a debugger loop until test suites pass.",
       keyDecisions: ["Isolated process sandboxing with timeout guards to prevent runaway loops."],
       challenges: "Recursive debugging loops getting stuck in local code minima.",
-      solutions: "Maximum iteration limits and differential AST diffing to detect cycling code edits.",
-      futureImprovements: "Support for automated git worktree branching and multi-container docker environments."
+      solutions: "Iteration caps and typed Pydantic validation contracts.",
+      futureImprovements: "Complete live milestone orchestration, git worktree branching, and web console."
     }
   },
   {
     id: "05",
-    title: "OpenClaw",
-    tagline: "Autonomous AI Agents & Tool-Based Workflows",
-    category: "AGENTIC TOOL RUNTIME",
+    title: "Smart CCTV Booking Portal",
+    tagline: "Full-Stack CCTV Installation & Maintenance Portal",
+    category: "FULL-STACK PLATFORM",
+    statusLabel: "LIVE // DEPLOYED",
     isFlagship: false,
-    description: "High-performance autonomous tool runtime executing multi-step developer workflows with self-correcting error recovery, sandbox isolation, and dynamic tool schema generation.",
-    tech: ["Python", "ReAct Loops", "Tool Orchestration", "REST APIs", "Vector Memory", "FastAPI"],
-    image: "/images/projects/openclaw.png",
+    description: "Full-stack installation and maintenance booking engine built for THRINAINA Electronic Security System, featuring tiered surveillance packages, photo-assisted repair requests, and MySQL-backed email alerts.",
+    tech: ["React", "Tailwind CSS", "Framer Motion", "Node.js", "Express", "MySQL", "Nodemailer"],
+    image: "/images/projects/cctv-booking.webp",
     featuredInStudio: true,
     highlights: [
-      "Dynamic tool reflection and runtime parameter validation",
-      "Parallel task fan-out and aggregation pipeline",
-      "Streamed execution telemetry with human-in-the-loop pause gates"
+      "Installation booking workflow supporting camera count, scheduling & service selection",
+      "Maintenance request form with Multer image upload and MySQL tracking",
+      "Production Express 5 API protected by Helmet, rate-limiting & Nodemailer dispatch"
     ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
+    github: "https://github.com/bharathkunde44-ux/cctv-booking-project",
+    demo: "https://cctv-booking-project.onrender.com",
     caseStudy: {
-      overview: "OpenClaw provides a lightweight runtime for executing ReAct agent loops where LLMs reason about what external tools to invoke, execute them safely, and interpret the returned payload.",
-      problem: "Connecting LLMs to real-world APIs usually involves fragile hardcoded prompts and unhandled schema validation failures.",
-      architecture: "Python FastAPI server with dynamic JSON Schema reflection, stateful memory buffers, and sandboxed subprocess execution.",
-      keyDecisions: ["Strict JSON schema validation on every tool call before execution."],
-      challenges: "Handling unexpected tool output formats and model hallucination of parameters.",
-      solutions: "Added Pydantic validation interceptors that return descriptive error hints back to the agent.",
-      futureImprovements: "Persistent SQLite tool call audit logging and distributed task queuing."
+      overview: "Full-stack CCTV booking and maintenance portal built for THRINAINA Electronic Security System with customer inquiry dispatch and tiered installation packages.",
+      problem: "Customers needed a clear digital channel to request residential or commercial CCTV installations and report hardware maintenance issues online.",
+      architecture: "React 19 frontend with Tailwind CSS and Framer Motion communicating with an Express 5 REST backend backed by MySQL and Nodemailer notifications.",
+      keyDecisions: ["Hardened Express API endpoints with Helmet headers, CORS controls, and express-rate-limit."],
+      challenges: "Validating customer schedules and supporting photo attachments for repair diagnostics.",
+      solutions: "Integrated Multer image upload handling and structured MySQL schema constraints.",
+      futureImprovements: "Live technician dispatch status lookup for booked service IDs."
     }
   },
   {
@@ -258,7 +280,7 @@ export const PROJECTS = [
     category: "ENTERPRISE WEB & ADMIN",
     isFlagship: false,
     description: "Corporate presence and client administration portal for a security surveillance company, featuring real-time project portfolios, booking dispatch, and management workflows.",
-    tech: ["React", "Node.js", "Express", "REST APIs", "Tailwind CSS", "Admin Dashboard"],
+    tech: ["React", "Node.js", "Express", "MySQL", "JWT", "Tailwind CSS"],
     image: "/images/projects/securevision.webp",
     featuredInStudio: false,
     highlights: [
@@ -274,39 +296,12 @@ export const PROJECTS = [
       architecture: "Responsive React frontend with Tailwind CSS, communicating with an Express REST API backend and automated email notifications.",
       keyDecisions: ["Lightweight single-page architecture optimized for fast mobile loading on 4G networks."],
       challenges: "Ensuring instant responsiveness on customer inquiry forms while protecting endpoints from spam.",
-      solutions: "Integrated honeypot form fields, rate-limiting middleware, and email webhook validation.",
+      solutions: "Integrated rate-limiting middleware and email webhook validation.",
       futureImprovements: "Customer order status portal with SMS dispatch alerts."
     }
   },
   {
     id: "07",
-    title: "Smart CCTV Booking",
-    tagline: "Full-Stack CCTV Installation Booking Platform",
-    category: "FULL-STACK PLATFORM",
-    isFlagship: false,
-    description: "End-to-end installation consultation and commercial hardware booking engine with tiered surveillance packages, instant quote estimation, and automated field engineer assignment.",
-    tech: ["Node.js", "Express", "React", "PostgreSQL", "Tailwind CSS", "Geolocation"],
-    image: "/images/projects/cctv.png",
-    featuredInStudio: false,
-    highlights: [
-      "Interactive multi-camera placement and coverage estimator",
-      "Real-time calendar slot reservation with field tech routing",
-      "Secure payment processing and automated invoicing pipeline"
-    ],
-    github: "https://github.com/bharathkunde44-ux",
-    demo: "#",
-    caseStudy: {
-      overview: "A specialized full-stack booking system designed for surveillance hardware installation, calculating camera quantity requirements, wire distances, and field technician dispatch times.",
-      problem: "Estimating surveillance hardware costs typically requires time-consuming in-person site visits before quoting.",
-      architecture: "React interface with visual room layout selectors, Express backend with pricing calculation algorithms, and database storage.",
-      keyDecisions: ["Instant quote calculation engine providing immediate transparent estimates."],
-      challenges: "Accurate hardware package estimation based on property square footage.",
-      solutions: "Created tiered preset matrices based on typical residential and commercial floor plans.",
-      futureImprovements: "Interactive 2D floorplan drawing tool using HTML5 Canvas."
-    }
-  },
-  {
-    id: "08",
     title: "TrekGear Hub",
     tagline: "High-Throughput Gear Rental Backend",
     category: "BACKEND SYSTEM",

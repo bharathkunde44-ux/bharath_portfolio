@@ -252,8 +252,9 @@ export default function FeaturedEngineering() {
           {SELECTED_WORKS.map((project, index) => {
             const isFeatured = project.layout === 'featured';
             const isWide = project.layout === 'wide';
+            const isWideAlt = project.layout === 'wide-alt';
 
-            if (isFeatured || isWide) {
+            if (isFeatured || isWide || isWideAlt) {
               return (
                 <motion.article
                   key={project.id}
