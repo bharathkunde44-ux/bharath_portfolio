@@ -51,7 +51,7 @@ export default function ContactSection() {
                 <Sparkles size={12} /> TARGET ROLES &amp; ENGAGEMENTS
               </span>
               <p className="font-mono text-xs text-[#888888] leading-relaxed">
-                Generative AI Engineer &bull; AI Automation Builder &bull; Full-Stack Systems &bull; ₹20–30 LPA Placement Bracket
+                Generative AI Engineer &bull; AI Automation Builder &bull; Full-Stack Systems
               </p>
             </div>
 
